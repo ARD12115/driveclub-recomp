@@ -655,6 +655,30 @@
         </PatchList>
     </Metadata>
     <Metadata Title="Driveclub"
+              Name="720p [1280x720] Internal resolution (laptop performance)"
+              Note="1280x720 internal render resolution - 921,600 pixels (0.44x 1080p) - pairs with FSR performance upscaling for maximum FPS on laptop GPUs"
+              Author="custom"
+              PatchVer="1.0"
+              AppVer="01.28"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x52d0544" Value="00050000"/>
+            <Line Type="bytes" Address="0x52d0554" Value="D0020000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Driveclub"
+              Name="900p [1600x900] Internal resolution (laptop balanced)"
+              Note="1600x900 internal render resolution - 1,440,000 pixels (0.69x 1080p) - balanced quality/performance for laptop GPUs"
+              Author="custom"
+              PatchVer="1.0"
+              AppVer="01.28"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x52d0544" Value="00060000"/>
+            <Line Type="bytes" Address="0x52d0554" Value="84030000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Driveclub"
               Name="8K [7680x4320] Output resolution"
               Note="7680x4320 output resolution - 33 177 600 pixels (16.00x 1080p)"
               Author="Kravickas"

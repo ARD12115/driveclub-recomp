@@ -42,9 +42,11 @@ class BufferCache;
 class PageManager;
 
 class TextureCache {
-    // Default values for garbage collection
-    static constexpr s64 DEFAULT_PRESSURE_GC_MEMORY = 1_GB + 512_MB;
-    static constexpr s64 DEFAULT_CRITICAL_GC_MEMORY = 3_GB;
+    // Default values for garbage collection. Conservative for 4 GB cards:
+    // critical at 1 GB leaves headroom for OS, swapchain, and buffers on a
+    // 4 GB discrete GPU; the launch script overrides with BB_GC_BUDGET_MB.
+    static constexpr s64 DEFAULT_PRESSURE_GC_MEMORY = 768_MB;
+    static constexpr s64 DEFAULT_CRITICAL_GC_MEMORY = 1_GB;
     static constexpr s64 TARGET_GC_THRESHOLD = 8_GB;
 
     using ImageIds = boost::container::small_vector<ImageId, 16>;

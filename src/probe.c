@@ -1147,8 +1147,8 @@ static float cull_factor(const char *name, float fallback) {
 }
 static void apply_cull_scale(unsigned char *image, uint64_t size) {
     if (size<0x60fff0) return;
-    const float scales[3]={cull_factor("BB_CULL_SCALE",0.25f),cull_factor("BB_CULL_SCALE_ZPASS",1.0f),
-                           cull_factor("BB_CULL_SCALE_SHADOW",0.25f)};
+    const float scales[3]={cull_factor("BB_CULL_SCALE",0.40f),cull_factor("BB_CULL_SCALE_ZPASS",1.0f),
+                           cull_factor("BB_CULL_SCALE_SHADOW",0.40f)};
     if (scales[0]==1.0f && scales[1]==1.0f && scales[2]==1.0f) return;
     static const unsigned char expect[]={0xc4,0xc1,0x7a,0x10,0x46,0x38,0xc5,0xfa,0x11,0x43,0x0c,0xeb,0x16,
                                          0xc4,0xc1,0x7a,0x10,0x46,0x30,0xc5,0xfa,0x11,0x43,0x0c,
